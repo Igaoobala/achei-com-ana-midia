@@ -60,7 +60,14 @@ function abre(a){lk=a.href;var s=a.closest('.post'),n=Array.prototype.indexOf.ca
 try{history.replaceState(null,'','?o='+o+'&v='+encodeURIComponent(s.id)+'&p='+n)}catch(_){}
 d.getElementById('link').textContent=lk;d.getElementById('copiar').textContent='Copiar link do produto';fo.hidden=false;d.getElementById('copiar').focus();
 if(/android/i.test(ua)){var f=d.createElement('iframe');f.hidden=true;f.src='intent://'+lk.split('//')[1]+'#Intent;scheme=https;action=android.intent.action.VIEW;package=com.shopee.br;end';d.body.appendChild(f);setTimeout(function(){f.remove()},2500)}}
-if(tk){d.addEventListener('click',function(e){var a=e.target.closest('a.ver');if(a){e.preventDefault();abre(a)}else if(e.target===fo||e.target.id==='fechar')fo.hidden=true;else if(e.target.id==='copiar'){copia();conta('copiou')}});
+if(tk){var tq=0;d.querySelector('.marca').addEventListener('click',function(){if(++tq<5)return;tq=0;
+var u0=d.querySelector('a.ver').href,c0=u0.split('//')[1],an=/android/i.test(ua),I=function(x){return 'intent://'+c0+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;'+x+'end'},
+L=an?[['1. App da Shopee',I('package=com.shopee.br;')],['2. Navegador Chrome',I('package=com.android.chrome;')],['3. Navegador do celular',I('')],['4. Site da Shopee','https://shopee.com.br/'],['5. Grupo do WhatsApp',(d.querySelector('a.grupo')||{}).href]]
+:[['1. Safari','x-safari-https://'+c0],['2. Nova janela',u0],['3. Site da Shopee','https://shopee.com.br/'],['4. Grupo do WhatsApp',(d.querySelector('a.grupo')||{}).href]],
+m=d.createElement('div');m.className='fundo';m.innerHTML='<div class="folha"><h2>Teste do TikTok</h2><p>Toque em um por vez. Se der erro, volte e toque no próximo.</p></div>';
+L.forEach(function(l){if(!l[1])return;var x=d.createElement('a');x.className='grupo';x.style.margin='12px 0 0';x.textContent=l[0];x.href=l[1];if(l[0]==='2. Nova janela')x.target='_blank';m.firstChild.appendChild(x)});
+m.addEventListener('click',function(e){if(e.target===m)m.remove();e.stopPropagation()});d.body.appendChild(m)});
+d.addEventListener('click',function(e){var a=e.target.closest('a.ver');if(a){e.preventDefault();abre(a)}else if(e.target===fo||e.target.id==='fechar')fo.hidden=true;else if(e.target.id==='copiar'){copia();conta('copiou')}});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')fo.hidden=true})}
 var fila=[],gc=d.querySelector('script[data-goatcounter]');function envia(x){if(window.goatcounter&&goatcounter.count)goatcounter.count(x);else fila.push(x)}
 function conta(n){envia({path:n+'/'+o,title:n,event:true})}
