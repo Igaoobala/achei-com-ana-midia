@@ -9,7 +9,7 @@ h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;width:100%}
 main{max-width:640px;margin:auto;padding:22px 22px 0}
 .entrar{display:flex;align-items:center;justify-content:center;min-height:56px;margin:18px 0 10px;border-radius:28px;background:var(--verde);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
 .entrar[aria-disabled=true]{background:#6B5147}
-small{display:block;font-size:15px;color:#6B5147}
+[hidden]{display:none!important}small{display:block;font-size:15px;color:#6B5147}
 h2{font-weight:700;font-size:24px;line-height:1.15;color:var(--marrom);margin:34px 0 14px}
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grade li{background:#fff;border-radius:20px;overflow:hidden}
 .grade img{height:auto;aspect-ratio:1;object-fit:cover}.grade p{padding:12px 14px 14px;font-weight:600;line-height:1.2}
@@ -18,13 +18,13 @@ footer{margin-top:38px;background:var(--marrom);color:#FFF3E2;padding:26px 22px 
 a:focus-visible{outline:3px solid var(--cafe);outline-offset:3px}
 @media(min-width:640px){.capa{max-width:640px;margin:20px auto 0;border-radius:26px}}</style></head><body>
 <header class="capa"><div class="marca">ACHEI<br>COM ANA</div><h1>Sua casa mais bonita, gastando menos</h1></header>
-<main><p>Achados de casa no seu WhatsApp, com o link da loja.</p><a class="entrar" rel="nofollow" href="https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7">Entrar no grupo grátis</a><small>Não precisa de cadastro. Outros participantes podem ver seu número.</small>
+<main><p>Achados de casa no seu WhatsApp, com o link da loja.</p><a class="entrar" rel="nofollow" href="https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7">Entrar no grupo grátis</a><small>Não precisa de cadastro. Outros participantes podem ver seu número.</small><small class="aviso-meta" hidden>Ao tocar no botão, a Meta é avisada do toque e usa cookies para medir o anúncio.</small>
 <h2>Achados que já mostramos</h2><ul class="grade"><li><img src="fotos/2026-12-13_P01_banheiro_2.jpg" alt="" width="400" height="400" loading="lazy"><p>Prateleira sem furar</p></li><li><img src="fotos/2026-12-14_S10_lavanderia_1.jpg" alt="" width="400" height="400" loading="lazy"><p>Varal dobrável três andares</p></li><li><img src="fotos/2026-12-12_reel_top4_2_2.jpg" alt="" width="400" height="400" loading="lazy"><p>Escorredor multiuso</p></li><li><img src="fotos/2026-12-14_S10_lavanderia_4.jpg" alt="" width="400" height="400" loading="lazy"><p>Organizadores de sabão e amaciante</p></li></ul>
 <h2>Como funciona</h2><ul class="regras"><li>São muitas ofertas por dia, das 8h às 22h. Dá para silenciar o grupo.</li><li>Você sai quando quiser.</li><li>Quem vende e entrega é a loja do anúncio.</li><li>Preço e estoque mudam: confira no anúncio.</li></ul><a class="entrar" rel="nofollow" href="https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7">Entrar no grupo grátis</a></main>
-<footer><p>Publicidade: posso receber comissão pelas compras feitas nos links, sem custo extra para você.</p><p>Esta página conta visitas e toques no botão, sem cookies e sem guardar quem você é.</p><p>@acheicomanas</p></footer>
+<footer><p>Publicidade: posso receber comissão pelas compras feitas nos links, sem custo extra para você.</p><p>Esta página conta visitas e toques no botão, sem guardar quem você é. Se você veio de um anúncio, o toque no botão também é enviado à Meta, com cookies, para medir o anúncio.</p><p>@acheicomanas</p></footer>
 <script>(function(){var C={"ig": "https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7", "dm": "https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7", "st": "https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7", "tt": "https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7", "yt": "https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7", "ind": "https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7", "ad": "https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7", "outro": "https://chat.whatsapp.com/J4ETIQYIXYdDzIefbMkvE7"},d=document,q=new URLSearchParams(location.search);
 function limpo(v){return (v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40)}
-var o=limpo(q.get('o'));if(!Object.prototype.hasOwnProperty.call(C,o))o='outro';
+var P="2368658647316819",fb=(q.get('fbclid')||'').replace(/[^A-Za-z0-9_.-]/g,'');var o=limpo(q.get('o'));if(!Object.prototype.hasOwnProperty.call(C,o))o='outro';
 var c=limpo(q.get('c')||q.get('utm_campaign')),a=limpo(q.get('a')||q.get('utm_content'));
 // tira da barra o que não é nosso (fbclid e parecidos) antes de o contador abrir
 var n='?o='+o+(c?'&c='+c:'')+(a?'&a='+a:'');try{history.replaceState(null,'',location.pathname+n)}catch(e){}
@@ -37,4 +37,9 @@ function envia(x){if(window.goatcounter.count)goatcounter.count(x);else fila.pus
 function uma(t){var k=t+fim;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}envia({path:k,title:t,event:true,referrer:''})}
 s.onload=function(){fila.splice(0).forEach(envia)};d.head.appendChild(s);
 uma('grupo-visita');
-d.addEventListener('click',function(e){if(e.target.closest('a.entrar[href]'))uma('grupo-toque-convite')})})();</script></body></html>
+var px=P&&o=='ad';
+if(px){d.querySelectorAll('.aviso-meta').forEach(function(x){x.hidden=false});
+!function(f,b){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];var t=b.createElement('script');t.async=!0;t.src='https://connect.facebook.net/en_US/fbevents.js';b.head.appendChild(t)}(window,d);
+fbq('consent','revoke');fbq('set','autoConfig',false,P);fbq('init',P);fbq('track','PageView')}
+var foi=0;function meta(){if(!px||foi)return;foi=1;if(fb)d.cookie='_fbc=fb.2.'+Date.now()+'.'+fb+';path=/;max-age=7776000;SameSite=Lax;Secure';fbq('consent','grant');fbq('track','Lead',{content_name:a||'anuncio'})}
+d.addEventListener('click',function(e){if(e.target.closest('a.entrar[href]')){uma('grupo-toque-convite');meta()}})})();</script></body></html>
